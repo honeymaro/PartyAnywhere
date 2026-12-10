@@ -40,9 +40,13 @@ export class ImageOverlay {
     if (!file) {
       this.hasImage = false;
       this.img.removeAttribute('src');
+      this.img.classList.remove('is-vector');
       this.updateVisibility();
       return;
     }
+    // SVGs often have only a viewBox (no intrinsic size), which collapses the shrink-to-fit
+    // anchor to 0x0; give them an explicit box instead.
+    this.img.classList.toggle('is-vector', file.type === 'image/svg+xml' || /\.svg$/i.test(file.name));
     const url = URL.createObjectURL(file);
     this.url = url;
     this.img.onload = () => {

@@ -53,6 +53,11 @@ body,
   will-change: transform, filter;
 }
 
+.overlay-img.is-vector {
+  width: 40vmin;
+  height: 40vmin;
+}
+
 .ctl-bar {
   position: absolute;
   bottom: 16px;
